@@ -1,39 +1,43 @@
 ---
 const work = [
   { date: '2567–2568', org: 'บริษัทรับเหมาไฟฟ้า', role: 'นักศึกษาฝึกงาน (Site Engineer)', text: 'อ่านแบบและควบคุมงานติดตั้งระบบไฟฟ้าที่หน้างาน ถอดแบบประมาณราคา (BOQ) และเตรียมข้อมูลสำหรับเสนอราคาโครงการ' },
-  { date: 'ม.ค. 2568 – ปัจจุบัน', org: 'งานวิจัย', role: 'ผู้ช่วยนักวิจัย', text: 'ดูแลการลงรหัส ตรวจสอบ และทำความสะอาดข้อมูลสำหรับงานวิจัย' },
+  { date: 'ม.ค. 2568 – ปัจจุบัน', org: 'งานวิจัย', role: 'ผู้ช่วยนักวิจัย', text: 'ดูแลการลงรหัส ตรวจสอบ และทำความสะอาดข้อมูลสำหรับงานวิจัย', current: true },
   { date: 'เม.ย.–ธ.ค. 2567', org: 'การไฟฟ้าส่วนภูมิภาค', role: 'ลูกจ้างผ่านบริษัท สยามราชธานี จำกัด (มหาชน)', text: 'ดูแลเอกสารจัดซื้อจัดจ้างและพัสดุ ติดตามงบประมาณของแผนก ทำข้อมูลนำเสนอ และประสานงานกับแผนกอื่น' },
   { date: '2562', org: 'โรงพยาบาลแพร่', role: 'นักศึกษาฝึกงาน ระดับ ปวช.', text: 'ซ่อมบำรุงระบบไฟฟ้าและเครื่องใช้ไฟฟ้า ติดตั้งไฟแสงสว่างและพัดลม และซ่อมระบบโทรศัพท์ภายใน' },
 ];
 const edu = [
-  { date: '2563–2567', org: 'ราชมงคลล้านนา เชียงใหม่', role: 'วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมไฟฟ้า (ไฟฟ้ากำลัง)', text: 'ศึกษาเรื่องระบบส่งจ่ายไฟฟ้า โครงข่ายอัจฉริยะ ยานยนต์ไฟฟ้า และพลังงานหมุนเวียน พร้อมทำโครงงาน HFSSTC' },
+  { date: '2563–2567', org: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา เชียงใหม่', role: 'วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมไฟฟ้า (ไฟฟ้ากำลัง)', text: 'ศึกษาเรื่องระบบส่งจ่ายไฟฟ้า โครงข่ายอัจฉริยะ ยานยนต์ไฟฟ้า และพลังงานหมุนเวียน พร้อมทำโครงงาน HFSSTC' },
   { date: '2560–2563', org: 'วิทยาลัยเทคนิคแพร่', role: 'ประกาศนียบัตรวิชาชีพ สาขาไฟฟ้ากำลัง', text: 'เรียนงานติดตั้งไฟฟ้า การควบคุมมอเตอร์ ระบบควบคุม และหม้อแปลงไฟฟ้า พร้อมทำโครงงานตู้เย็นเคลื่อนที่' },
 ];
 const groups = [
-  { id: 'work-history-title', title: 'ประสบการณ์ทำงาน', items: work },
-  { id: 'education-history-title', title: 'การศึกษา', items: edu },
+  { id: 'work-history-title', title: 'ประสบการณ์ทำงาน', items: work, cls: 'group-work' },
+  { id: 'education-history-title', title: 'การศึกษา', items: edu, cls: 'group-edu' },
 ];
 ---
 
-<section class="section" id="experience" aria-labelledby="experience-title">
-  <div class="sec-head">
-    <h2 class="sec-title rise" id="experience-title"><span>ประสบการณ์<br />และการศึกษา</span></h2>
-  </div>
-  {groups.map(({ id, title, items }) => (
-    <div class="group" role="region" aria-labelledby={id}>
-      <h3 class="group-title" id={id} data-reveal>{title}</h3>
-      <ol>
-        {items.map(({ date, org, role, text }, i) => (
-          <li class="row" data-reveal style={`--d:${i}`}>
-            <p class="row-date">{date}</p>
-            <div>
-              <h4>{org}</h4>
-              <p class="row-role">{role}</p>
-            </div>
-            <p class="row-desc">{text}</p>
-          </li>
-        ))}
-      </ol>
+<section class="section section-alt" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="sec-head">
+      <p class="kicker" data-reveal>04 — ประวัติ</p>
+      <h2 id="experience-title" data-reveal style="--d:1">ประสบการณ์และการศึกษา</h2>
     </div>
-  ))}
+
+    <div class="history">
+      {groups.map(({ id, title, items, cls }) => (
+        <div class={`group ${cls}`} role="region" aria-labelledby={id}>
+          <h3 class="group-title" id={id} data-reveal>{title}</h3>
+          <ol class="timeline">
+            {items.map(({ date, org, role, text, current }, i) => (
+              <li data-reveal style={`--d:${i}`}>
+                <p class="t-date">{date}{current && <span class="badge">ปัจจุบัน</span>}</p>
+                <h4>{org}</h4>
+                <p class="t-role">{role}</p>
+                <p class="t-desc">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
