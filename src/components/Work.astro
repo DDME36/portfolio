@@ -3,24 +3,22 @@ import { Image } from 'astro:assets';
 import zentyrCover from '../assets/zentyr-cover-v1.png';
 import teslaConcept from '../assets/hfsstc-concept-v4.png';
 import fridgeConcept from '../assets/mobile-fridge-concept-v5.png';
+import SectionHead from './SectionHead.astro';
 ---
 
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="container">
-    <div class="sec-head">
-      <p class="kicker" data-reveal>03 — ผลงาน</p>
-      <h2 id="work-title" data-reveal style="--d:1">งานที่ลงมือทำ</h2>
-      <p class="sec-note" data-reveal style="--d:2">โครงงานที่ทำเองตั้งแต่ ปวช. จนถึงปริญญาตรี</p>
-    </div>
+    <SectionHead id="work-title" index="03" label="ผลงาน" lines={['งานที่ลงมือทำ']} note="โครงงานที่ทำเองตั้งแต่ ปวช. จนถึงปริญญาตรี" />
 
     <div class="work-list">
-      <article class="work" data-reveal>
-        <a class="work-media" href={teslaConcept.src} data-lightbox data-gallery="projects" data-caption="ขดลวดเทสลา: ภาพจำลองแนวคิด ไม่ใช่ภาพชิ้นงานจริงหรือแบบสำหรับสร้าง" aria-label="ดูภาพจำลองแนวคิดขดลวดเทสลาขนาดใหญ่">
-          <Image src={teslaConcept} alt="ภาพจำลองจากภาพอ้างอิง แสดงขดลวดแดงบนบอร์ดวงจร ฮีตซิงก์ พัดลม และเปลวพลาสมาที่ปลายหัวทดลองแยก" widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 56vw" format="webp" quality={82} loading="lazy" decoding="async" />
+      <article class="work" id="project-tesla">
+        <a class="work-media" data-clip href={teslaConcept.src} data-lightbox data-gallery="projects" data-caption="ขดลวดเทสลา: ภาพจำลองแนวคิด ไม่ใช่ภาพชิ้นงานจริงหรือแบบสำหรับสร้าง" aria-label="ดูภาพจำลองแนวคิดขดลวดเทสลาขนาดใหญ่">
+          <Image src={teslaConcept} alt="ภาพจำลองจากภาพอ้างอิง แสดงขดลวดแดงบนบอร์ดวงจร ฮีตซิงก์ พัดลม และเปลวพลาสมาที่ปลายหัวทดลองแยก" widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 56vw" format="webp" quality={82} loading="lazy" decoding="async" data-parallax />
           <span class="zoom" aria-hidden="true">ขยายภาพ</span>
         </a>
-        <div class="work-copy">
-          <p class="work-meta"><span>01</span>โครงงานปริญญาตรี</p>
+        <div class="work-copy" data-reveal>
+          <p class="work-big" aria-hidden="true">01</p>
+          <p class="work-meta">โครงงานปริญญาตรี</p>
           <h3>ขดลวดเทสลา (HFSSTC)</h3>
           <p>ศึกษาวงจรความถี่สูงและคำนวณค่าที่ใช้ จากนั้นทดลองเปลี่ยนขดลวดเหนี่ยวนำและหัวอิเล็กโทรดหลายแบบ เพื่อดูว่าพลาสมาที่ได้ต่างกันอย่างไร แล้วสรุปผล</p>
           <ul class="tags"><li>วงจรความถี่สูง</li><li>การคำนวณ</li><li>การทดลอง</li></ul>
@@ -28,13 +26,14 @@ import fridgeConcept from '../assets/mobile-fridge-concept-v5.png';
         </div>
       </article>
 
-      <article class="work" data-reveal>
-        <a class="work-media" href={fridgeConcept.src} data-lightbox data-gallery="projects" data-caption="ตู้เย็นเคลื่อนที่: ภาพจำลองจากรูปเดิมและรายละเอียดชิ้นงาน ไม่ใช่ภาพถ่ายจริง" aria-label="ดูภาพจำลองตู้เย็นเคลื่อนที่ขนาดใหญ่">
-          <Image src={fridgeConcept} alt="ภาพจำลองมุมด้านหน้าเฉียงขวาของถังแช่สีน้ำเงินบนรถเข็น เห็นตัวล็อกฝาด้านหน้า กล่องควบคุมสีขาวด้านขวา และด้ามเข็นเอนไปด้านหลัง โดยชุดทำความเย็นอยู่หลังตู้" widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 56vw" format="webp" quality={82} loading="lazy" decoding="async" />
+      <article class="work" id="project-fridge">
+        <a class="work-media" data-clip href={fridgeConcept.src} data-lightbox data-gallery="projects" data-caption="ตู้เย็นเคลื่อนที่: ภาพจำลองจากรูปเดิมและรายละเอียดชิ้นงาน ไม่ใช่ภาพถ่ายจริง" aria-label="ดูภาพจำลองตู้เย็นเคลื่อนที่ขนาดใหญ่">
+          <Image src={fridgeConcept} alt="ภาพจำลองมุมด้านหน้าเฉียงขวาของถังแช่สีน้ำเงินบนรถเข็น เห็นตัวล็อกฝาด้านหน้า กล่องควบคุมสีขาวด้านขวา และด้ามเข็นเอนไปด้านหลัง โดยชุดทำความเย็นอยู่หลังตู้" widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 56vw" format="webp" quality={82} loading="lazy" decoding="async" data-parallax />
           <span class="zoom" aria-hidden="true">ขยายภาพ</span>
         </a>
-        <div class="work-copy">
-          <p class="work-meta"><span>02</span>สิ่งประดิษฐ์สมัยเรียน ปวช.</p>
+        <div class="work-copy" data-reveal>
+          <p class="work-big" aria-hidden="true">02</p>
+          <p class="work-meta">สิ่งประดิษฐ์สมัยเรียน ปวช.</p>
           <h3>ตู้เย็นเคลื่อนที่</h3>
           <p>ติดตั้งระบบทำความเย็นเข้ากับถังแช่บนรถเข็น ให้ตู้เย็นย้ายไปใช้ที่ไหนก็ได้ ผมดัดแปลงรถเข็นให้รับน้ำหนักถังแช่ วางชุดทำความเย็นไว้ด้านหลังใกล้บานพับฝา ส่วนตู้ควบคุมไฟฟ้าและอุณหภูมิอยู่ที่มุมหลังด้านขวา และเดินสายทั้งหมดไว้ในตู้</p>
           <ul class="tags"><li>ระบบทำความเย็น</li><li>ตู้ควบคุม</li><li>เดินสายไฟ</li></ul>

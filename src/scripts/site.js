@@ -1,30 +1,37 @@
 const root = document.documentElement;
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-/* ───────── Header: shadow after scrolling ───────── */
-const header = document.querySelector('[data-header]');
-const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+/* ───────── Intro ───────── */
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
 /* ───────── Mobile menu ───────── */
+const header = document.querySelector('[data-header]');
 const toggle = document.querySelector('[data-menu-toggle]');
 const menu = document.getElementById('menu');
+const menuOpen = () => root.classList.contains('menu-open');
 
 function setMenu(open) {
-  document.body.classList.toggle('menu-open', open);
+  root.classList.toggle('menu-open', open);
   toggle?.setAttribute('aria-expanded', String(open));
   toggle?.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
-  if (open) menu?.removeAttribute('inert'); else menu?.setAttribute('inert', '');
+  if (open) { menu?.removeAttribute('inert'); header?.classList.remove('is-hidden'); }
+  else menu?.setAttribute('inert', '');
 }
-toggle?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+toggle?.addEventListener('click', () => setMenu(!menuOpen()));
 document.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); toggle?.focus(); }
+  if (e.key === 'Escape' && menuOpen()) { setMenu(false); toggle?.focus(); }
 });
 window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-/* ───────── Reveal on enter ───────── */
-const revealTargets = document.querySelectorAll('[data-reveal]');
+/* Keep the header visible while anything inside it has keyboard focus */
+header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+/* ───────── Reveal on enter ─────────
+   Starts as soon as an element's top edge enters the viewport, so nothing sits blank on screen. */
+const revealTargets = document.querySelectorAll('[data-reveal], .work-media[data-clip]');
 if (!('IntersectionObserver' in window)) {
   revealTargets.forEach((el) => el.classList.add('is-in'));
 } else {
@@ -34,8 +41,15 @@ if (!('IntersectionObserver' in window)) {
       entry.target.classList.add('is-in');
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
   revealTargets.forEach((el) => io.observe(el));
+
+  /* Anything already above the viewport (anchor jumps, reloads mid-page) is shown immediately */
+  const showPassed = () => revealTargets.forEach((el) => {
+    if (!el.classList.contains('is-in') && el.getBoundingClientRect().bottom < 0) { el.classList.add('is-in'); io.unobserve(el); }
+  });
+  window.addEventListener('hashchange', () => requestAnimationFrame(showPassed));
+  requestAnimationFrame(showPassed);
 }
 
 /* ───────── Active nav link ───────── */
@@ -52,6 +66,61 @@ if (navLinks.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 }
+
+/* ───────── Ticker: pause when offscreen or hidden ───────── */
+const ticker = document.querySelector('[data-ticker]');
+if (ticker && 'IntersectionObserver' in window) {
+  let visible = true;
+  const sync = () => ticker.classList.toggle('is-paused', !visible || document.hidden);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(ticker);
+  document.addEventListener('visibilitychange', sync);
+}
+
+/* ───────── Hero showcase: restrained pointer depth ───────── */
+const showcase = document.querySelector('[data-tilt]');
+if (showcase && finePointer && !calm) {
+  const hero = showcase.closest('.hero');
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    showcase.style.setProperty('--tx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+    showcase.style.setProperty('--ty', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', () => { showcase.style.setProperty('--tx', 0); showcase.style.setProperty('--ty', 0); });
+}
+
+/* ───────── Scroll: header hide/show, progress, image parallax ───────── */
+const progress = document.querySelector('[data-progress]');
+const parallax = calm ? [] : Array.from(document.querySelectorAll('[data-parallax]'));
+let lastY = window.scrollY;
+let ticking = false;
+
+function update() {
+  ticking = false;
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+
+  if (header) {
+    header.classList.toggle('is-scrolled', y > 8);
+    if (!menuOpen() && !header.contains(document.activeElement)) {
+      if (y > 240 && y > lastY + 6) header.classList.add('is-hidden');
+      else if (y < lastY - 6 || y <= 240) header.classList.remove('is-hidden');
+    }
+  }
+  lastY = y;
+
+  if (progress) progress.style.setProperty('--p', clamp(y / Math.max(1, root.scrollHeight - vh)).toFixed(4));
+
+  parallax.forEach((img) => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const offset = (r.top + r.height / 2 - vh / 2) / vh;
+    img.style.setProperty('--py', `${(offset * -r.height * 0.09).toFixed(1)}px`);
+  });
+}
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+update();
 
 /* ───────── Lightbox ───────── */
 const dialog = document.getElementById('imageLightbox');

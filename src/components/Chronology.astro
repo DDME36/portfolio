@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 const work = [
   { date: '2567–2568', org: 'บริษัทรับเหมาไฟฟ้า', role: 'นักศึกษาฝึกงาน (Site Engineer)', text: 'อ่านแบบและควบคุมงานติดตั้งระบบไฟฟ้าที่หน้างาน ถอดแบบประมาณราคา (BOQ) และเตรียมข้อมูลสำหรับเสนอราคาโครงการ' },
   { date: 'ม.ค. 2568 – ปัจจุบัน', org: 'งานวิจัย', role: 'ผู้ช่วยนักวิจัย', text: 'ดูแลการลงรหัส ตรวจสอบ และทำความสะอาดข้อมูลสำหรับงานวิจัย', current: true },
@@ -17,10 +18,7 @@ const groups = [
 
 <section class="section section-alt" id="experience" aria-labelledby="experience-title">
   <div class="container">
-    <div class="sec-head">
-      <p class="kicker" data-reveal>04 — ประวัติ</p>
-      <h2 id="experience-title" data-reveal style="--d:1">ประสบการณ์และการศึกษา</h2>
-    </div>
+    <SectionHead id="experience-title" index="04" label="ประวัติ" lines={['ประสบการณ์', 'และการศึกษา']} />
 
     <div class="history">
       {groups.map(({ id, title, items, cls }) => (
