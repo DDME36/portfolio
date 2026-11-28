@@ -6,7 +6,7 @@ const socials = [
 ];
 ---
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<section class="contact" id="contact" aria-labelledby="contact-title" data-spot>
   <div class="container">
     <p class="sec-index sec-index-light" data-reveal><span>(06)</span><span>ติดต่อ</span></p>
     <h2 id="contact-title" class="contact-title mask" data-reveal>
@@ -30,7 +30,7 @@ const socials = [
 
   <footer class="footer">
     <div class="container footer-mark-wrap" aria-hidden="true">
-      <p class="footer-mark" data-reveal>Satayu Pongpan</p>
+      <p class="footer-mark" data-reveal>{'Satayu Pongpan'.split('').map((c, i) => <span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
     </div>
     <div class="container footer-row">
       <p>© 2026 ศตายุ พ้องพาน · วิศวกรไฟฟ้ากำลัง</p>

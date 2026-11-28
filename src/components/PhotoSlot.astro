@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  hint: string;
+  variant?: 'portrait' | 'site';
+  sizes?: string;
+  widths?: number[];
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+const { name, alt, hint, variant = 'portrait', sizes = '100vw', widths = [480, 800, 1200], loading = 'lazy', class: cls = '' } = Astro.props;
+
+// A file named after the slot (e.g. src/assets/photos/portrait.jpg) replaces the decorative panel.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}', { eager: true });
+const match = Object.entries(files).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '').toLowerCase() === name);
+const image = match?.[1].default;
+const dev = import.meta.env.DEV;
+---
+
+<figure class={`photo-slot slot-${variant} ${image ? 'has-photo' : 'is-empty'} ${cls}`}>
+  {image ? (
+    <Picture src={image} formats={['avif', 'webp']} alt={alt} widths={widths} sizes={sizes} loading={loading} quality={72} />
+  ) : (
+    <div class="art" aria-hidden="true">
+      <span class="art-glow"></span>
+      <span class="art-grid"></span>
+      <slot />
+    </div>
+  )}
+  {!image && dev && <figcaption class="slot-hint">ช่องใส่รูป: วาง <code>{name}.jpg</code> ใน src/assets/photos/ · {hint}</figcaption>}
+</figure>

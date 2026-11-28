@@ -3,8 +3,37 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+/* ───────── Headings: split each masked line into words (Thai-aware) ───────── */
+const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+if (segmenter) {
+  document.querySelectorAll('.mask').forEach((heading) => {
+    const label = Array.from(heading.querySelectorAll('.line > span'), (l) => l.textContent.trim()).join(' ');
+    heading.querySelectorAll('.line > span').forEach((line) => {
+      let n = 0;
+      const frag = document.createDocumentFragment();
+      for (const { segment } of segmenter.segment(line.textContent)) {
+        if (!segment.trim()) { frag.appendChild(document.createTextNode(segment)); continue; }
+        const outer = document.createElement('span');
+        outer.className = 'w';
+        const inner = document.createElement('span');
+        inner.textContent = segment;
+        inner.style.setProperty('--w', n++);
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      }
+      line.replaceChildren(frag);
+      line.setAttribute('aria-hidden', 'true');
+    });
+    heading.setAttribute('aria-label', label);
+    heading.classList.add('is-split');
+  });
+}
+
 /* ───────── Intro ───────── */
-requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  root.classList.add('is-ready');
+  document.querySelector('.hero-title')?.classList.add('is-in');
+}));
 
 /* ───────── Mobile menu ───────── */
 const header = document.querySelector('[data-header]');
@@ -67,17 +96,33 @@ if (navLinks.length && 'IntersectionObserver' in window) {
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 }
 
-/* ───────── Ticker: pause when offscreen or hidden ───────── */
-const ticker = document.querySelector('[data-ticker]');
-if (ticker && 'IntersectionObserver' in window) {
-  let visible = true;
-  const sync = () => ticker.classList.toggle('is-paused', !visible || document.hidden);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(ticker);
+/* ───────── Loops (ticker, glow, badge): pause when offscreen or the tab is hidden ───────── */
+const loops = Array.from(document.querySelectorAll('[data-loop]'));
+if (loops.length && 'IntersectionObserver' in window) {
+  const seen = new Map(loops.map((el) => [el, true]));
+  const sync = () => loops.forEach((el) => el.classList.toggle('is-paused', !seen.get(el) || document.hidden));
+  const loopIo = new IntersectionObserver((entries) => { entries.forEach((e) => seen.set(e.target, e.isIntersecting)); sync(); });
+  loops.forEach((el) => loopIo.observe(el));
   document.addEventListener('visibilitychange', sync);
 }
 
+/* ───────── Spotlight grid that follows the pointer ───────── */
+if (finePointer) {
+  document.querySelectorAll('[data-spot]').forEach((area) => {
+    let frame = 0;
+    area.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = area.getBoundingClientRect();
+        area.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+        area.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+      });
+    });
+  });
+}
+
 /* ───────── Hero showcase: restrained pointer depth ───────── */
-const showcase = document.querySelector('[data-tilt]');
+const showcase = document.querySelector('[data-tilt]'); // hero visual
 if (showcase && finePointer && !calm) {
   const hero = showcase.closest('.hero');
   hero.addEventListener('pointermove', (e) => {
@@ -114,7 +159,7 @@ function update() {
     const r = img.parentElement.getBoundingClientRect();
     if (r.bottom < -100 || r.top > vh + 100) return;
     const offset = (r.top + r.height / 2 - vh / 2) / vh;
-    img.style.setProperty('--py', `${(offset * -r.height * 0.09).toFixed(1)}px`);
+    img.style.setProperty('--py', `${(offset * -r.height * 0.06).toFixed(1)}px`);
   });
 }
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

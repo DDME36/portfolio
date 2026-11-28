@@ -1,5 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
+import PhotoSlot from './PhotoSlot.astro';
 ---
 
 <section class="section" id="about" aria-labelledby="about-title">
@@ -10,6 +11,14 @@ import SectionHead from './SectionHead.astro';
         ผมเริ่มจาก<em>สายช่างไฟฟ้าระดับ ปวช.</em> ก่อนเรียนต่อวิศวกรรมไฟฟ้ากำลัง
         จึงเข้าใจทั้ง<em>แบบ</em>และ<em>งานติดตั้งจริง</em> ทุกงานเริ่มจากเส้นบนกระดาษ แล้วจบที่ของจริงบนหน้างาน
       </p>
+
+      <div class="about-photo" data-reveal>
+        <PhotoSlot name="site" alt="ศตายุ พ้องพาน ขณะทำงานที่หน้างาน" hint="รูปตอนทำงานหรือที่หน้างาน แนวตั้ง 4:5" variant="site" sizes="(max-width: 900px) 92vw, 30vw">
+          <span class="art-flow"><span lang="en">Drawing</span><i></i><span lang="en">Site</span></span>
+          <span class="art-corner">แบบบนกระดาษ<br />สู่งานจริงที่หน้างาน</span>
+        </PhotoSlot>
+      </div>
+
       <div class="about-cols">
         <p data-reveal style="--d:1"><span class="about-k">หน้างาน</span>ระหว่างฝึกงานเป็น Site Engineer กับบริษัทรับเหมาไฟฟ้า ผมได้อ่านแบบ ควบคุมงานติดตั้ง และถอดแบบประมาณราคา (BOQ) เพื่อเตรียมข้อมูลเสนอราคาโครงการ</p>
         <p data-reveal style="--d:2"><span class="about-k">องค์กร</span>ก่อนหน้านั้นทำงานที่การไฟฟ้าส่วนภูมิภาค ดูแลเอกสารจัดซื้อจัดจ้าง พัสดุ และงบประมาณของแผนก ทำให้ถนัดงานเอกสารและการประสานงานควบคู่กับงานเทคนิค</p>

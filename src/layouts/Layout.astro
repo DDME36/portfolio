@@ -2,7 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
-import heroArtwork from '../assets/power-busbar-v1.png';
+import heroArtwork from '../assets/hfsstc-concept-v4.png';
 
 const socialImage = await getImage({ src: heroArtwork, width: 1200, format: 'webp' });
 const socialImageUrl = new URL(socialImage.src, 'https://zentyr.online/').href;
@@ -57,7 +57,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content="ภาพประกอบจำลองบัสบาร์ทองแดงและอุปกรณ์ตู้ไฟ สำหรับเว็บไซต์ศตายุ พ้องพาน" />
+    <meta property="og:image:alt" content="ภาพจำลองแนวคิดโครงงานขดลวดเทสลา ผลงานของศตายุ พ้องพาน วิศวกรไฟฟ้ากำลัง" />
     <meta property="og:locale" content="th_TH" />
 
     <!-- Twitter -->
