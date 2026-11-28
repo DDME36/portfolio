@@ -1,21 +1,42 @@
 ---
-const letters = 'SATAYU'.split('');
+const socials = [
+  ['Facebook', 'https://www.facebook.com/satayu.pongpan.2024'],
+  ['Instagram', 'https://www.instagram.com/ddme36?igsh=YjltNTY3M29yZzFl&utm_source=qr'],
+  ['Line', 'https://line.me/ti/p/FY_E24MWyp'],
+];
 ---
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <h2 class="contact-title rise" id="contact-title"><span>คุยเรื่องงาน<br />กันครับ</span></h2>
-  <p class="contact-lead" data-reveal>หากกำลังมองหาวิศวกรไฟฟ้า หรืออยากสอบถามรายละเอียดผลงาน ส่งอีเมลมาคุยกันได้ครับ</p>
-  <a class="contact-email" href="mailto:satayu.pongpan@gmail.com" data-reveal data-magnet>satayu.pongpan@gmail.com</a>
-  <nav class="contact-links" aria-label="ช่องทางติดต่อเพิ่มเติม" data-reveal>
-    <a href="https://www.facebook.com/satayu.pongpan.2024" target="_blank" rel="noopener noreferrer" data-roll>Facebook</a>
-    <a href="https://www.instagram.com/ddme36?igsh=YjltNTY3M29yZzFl&utm_source=qr" target="_blank" rel="noopener noreferrer" data-roll>Instagram</a>
-    <a href="https://line.me/ti/p/FY_E24MWyp" target="_blank" rel="noopener noreferrer" data-roll>Line</a>
-  </nav>
-  <footer>
-    <p class="foot-name" aria-hidden="true">{letters.map((c, i) => <span class="fl" style={`--i:${i}`}>{c}</span>)}<span class="fl reg" style="--i:6">®</span></p>
-    <div class="foot-bottom">
-      <p>© 2026 Satayu Pongpan</p>
-      <a href="#top" data-roll>กลับด้านบน ↑</a>
+  <div class="container">
+    <p class="sec-index sec-index-light" data-reveal><span>(06)</span><span>ติดต่อ</span></p>
+    <h2 id="contact-title" class="contact-title mask" data-reveal>
+      <span class="line"><span style="--l:0">มาคุยเรื่องงาน</span></span>
+      <span class="line"><span style="--l:1">กันครับ</span></span>
+    </h2>
+
+    <div class="contact-grid">
+      <p class="contact-lead" data-reveal>หากกำลังมองหาวิศวกรไฟฟ้า หรืออยากสอบถามรายละเอียดผลงาน ส่งอีเมลมาคุยกันได้ครับ</p>
+      <div class="contact-actions" data-reveal style="--d:1">
+        <a class="contact-email" href="mailto:satayu.pongpan@gmail.com">
+          <span>satayu.pongpan@gmail.com</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+        <ul class="socials" aria-label="ช่องทางติดต่อเพิ่มเติม">
+          {socials.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-mark-wrap" aria-hidden="true">
+      <p class="footer-mark" data-reveal>Satayu Pongpan</p>
+    </div>
+    <div class="container footer-row">
+      <p>© 2026 ศตายุ พ้องพาน · วิศวกรไฟฟ้ากำลัง</p>
+      <a href="#top">กลับด้านบน
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+      </a>
     </div>
   </footer>
 </section>

@@ -1,26 +1,40 @@
 ---
 const links = [
-  ['#services', 'สิ่งที่ผมทำ'],
+  ['#about', 'เกี่ยวกับ'],
+  ['#services', 'ความสามารถ'],
   ['#work', 'ผลงาน'],
   ['#experience', 'ประสบการณ์'],
   ['#credentials', 'ใบรับรอง'],
-  ['#contact', 'ติดต่อ'],
 ];
 ---
 
-<header class="site-header">
-  <a class="site-name" href="#top" aria-label="Satayu Pongpan กลับด้านบน">Satayu®</a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle data-magnet><span data-menu-label>Menu</span><i aria-hidden="true"></i></button>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="ศตายุ พ้องพาน กลับด้านบน">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-text">
+        <strong>ศตายุ พ้องพาน</strong>
+        <small lang="en">Electrical Power Engineer</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="เมนูหลัก">
+      <ul>
+        {links.map(([href, label]) => <li><a href={href} data-nav>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="btn btn-dark btn-sm header-cta" href="#contact">ติดต่อ</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู" data-menu-toggle><i aria-hidden="true"></i></button>
+  </div>
+  <span class="progress" aria-hidden="true" data-progress></span>
 </header>
 
-<nav class="menu" id="menu" aria-label="เมนูหลัก" inert>
-  <ol>
-    {links.map(([href, label], i) => (
-      <li><a class="menu-link" href={href} style={`--i:${i}`} data-menu-link><span>{label}</span></a></li>
-    ))}
-  </ol>
-  <div class="menu-foot">
-    <a href="mailto:satayu.pongpan@gmail.com">satayu.pongpan@gmail.com</a>
-    <span>วิศวกรไฟฟ้ากำลัง · ภาคีวิศวกร</span>
-  </div>
+<nav class="menu" id="menu" aria-label="เมนูมือถือ" inert>
+  <ul>
+    {links.map(([href, label]) => <li><a href={href} data-menu-link>{label}</a></li>)}
+    <li><a href="#contact" data-menu-link>ติดต่อ</a></li>
+  </ul>
+  <a class="menu-mail" href="mailto:satayu.pongpan@gmail.com">satayu.pongpan@gmail.com</a>
 </nav>

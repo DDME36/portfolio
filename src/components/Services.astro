@@ -1,27 +1,46 @@
 ---
+import SectionHead from './SectionHead.astro';
+
 const services = [
-  { no: 'A /', title: 'อ่านแบบ', text: 'ทำความเข้าใจแบบไฟฟ้าให้ชัดก่อนลงมือ ตรวจรายละเอียดให้ครบ และคุยกับทีมให้เข้าใจตรงกัน', tags: ['AutoCAD', 'แบบไฟฟ้า'] },
-  { no: 'B /', title: 'ควบคุมงานติดตั้ง', text: 'ดูงานติดตั้งระบบไฟฟ้าที่หน้างานในฐานะ Site Engineer ฝึกงานกับผู้รับเหมาไฟฟ้า', tags: ['Site Engineer', 'ระบบไฟฟ้า'] },
-  { no: 'C /', title: 'ถอดแบบ BOQ', text: 'ถอดแบบประมาณราคาและเตรียมข้อมูลสำหรับเสนอราคาโครงการ', tags: ['BOQ', 'Excel'] },
-  { no: 'D /', title: 'เอกสารและข้อมูล', text: 'จัดทำเอกสาร สไลด์นำเสนอ และจัดการข้อมูล ทั้งงานจัดซื้อจัดจ้าง งบประมาณ และข้อมูลงานวิจัย', tags: ['Word', 'PowerPoint', 'Excel', 'SAP', 'Python (กำลังเรียนรู้)'] },
+  { title: 'อ่านแบบไฟฟ้า', text: 'ทำความเข้าใจแบบไฟฟ้าให้ชัดก่อนลงมือ ตรวจรายละเอียดให้ครบ และคุยกับทีมให้เข้าใจตรงกัน', tags: ['AutoCAD', 'แบบไฟฟ้า'] },
+  { title: 'ควบคุมงานติดตั้ง', text: 'ดูงานติดตั้งระบบไฟฟ้าที่หน้างานในฐานะ Site Engineer ฝึกงานกับผู้รับเหมาไฟฟ้า', tags: ['Site Engineer', 'ระบบไฟฟ้า'] },
+  { title: 'ถอดแบบ BOQ', text: 'ถอดแบบประมาณราคาและเตรียมข้อมูลสำหรับเสนอราคาโครงการ', tags: ['BOQ', 'Excel'] },
+  { title: 'เอกสารและข้อมูล', text: 'จัดทำเอกสาร สไลด์นำเสนอ และจัดการข้อมูล ทั้งงานจัดซื้อจัดจ้าง งบประมาณ และข้อมูลงานวิจัย', tags: ['Word', 'PowerPoint', 'Excel', 'SAP', 'Python (กำลังเรียนรู้)'] },
+];
+const tools = [
+  ['autocad.svg', 'AutoCAD'],
+  ['excel.svg', 'Excel'],
+  ['word.svg', 'Word'],
+  ['powerpoint.svg', 'PowerPoint'],
+  ['sap.svg', 'SAP'],
+  ['python.svg', 'Python (กำลังเรียนรู้)'],
 ];
 ---
 
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="sec-head">
-    <h2 class="sec-title rise" id="services-title" data-reveal-line><span>สิ่งที่ผมทำ</span></h2>
-    <p class="sec-note" data-reveal>จากสายช่างไฟฟ้าสู่วิศวกรรมไฟฟ้ากำลัง งานที่ทำได้ตอนนี้แบ่งเป็นสี่ด้าน</p>
+<section class="section section-alt" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHead id="services-title" index="02" label="ความสามารถ" lines={['งานที่ผมทำได้']} note="ประสบการณ์จากงานติดตั้งหน้างาน งานประมาณราคา และงานเอกสารในองค์กร" />
+
+    <ol class="svc">
+      {services.map(({ title, text, tags }, i) => (
+        <li class="svc-row" data-reveal style={`--d:${i % 2}`}>
+          <span class="svc-no">0{i + 1}</span>
+          <h3>{title}</h3>
+          <div class="svc-body">
+            <p>{text}</p>
+            <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="tools" data-reveal>
+      <h3 class="tools-title">เครื่องมือที่ใช้</h3>
+      <ul>
+        {tools.map(([file, name], i) => (
+          <li style={`--t:${i}`}><img src={`/images/tools/${file}`} alt="" width="28" height="28" loading="lazy" /><span>{name}</span></li>
+        ))}
+      </ul>
+    </div>
   </div>
-  <ol class="services">
-    {services.map(({ no, title, text, tags }, i) => (
-      <li class="service" data-reveal style={`--d:${i}`}>
-        <span class="service-no">{no}</span>
-        <h3>{title}</h3>
-        <div class="service-body">
-          <p>{text}</p>
-          <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
-        </div>
-      </li>
-    ))}
-  </ol>
 </section>
