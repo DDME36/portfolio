@@ -2,7 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
-import heroArtwork from '../assets/power-busbar-v1.png';
+import heroArtwork from '../assets/tesla-cutout.webp';
 
 const socialImage = await getImage({ src: heroArtwork, width: 1200, format: 'webp' });
 const socialImageUrl = new URL(socialImage.src, 'https://zentyr.online/').href;
@@ -16,7 +16,7 @@ interface Props {
 const {
   noindex = false,
   title = "ศตายุ พ้องพาน | วิศวกรไฟฟ้า",
-  description = "ศตายุ พ้องพาน (Satayu Pongpan) วิศวกรไฟฟ้ากำลัง มีใบอนุญาต กว. ระดับภาคีวิศวกร พร้อมประสบการณ์อ่านแบบ งานติดตั้งไฟฟ้า และถอดแบบประมาณราคา BOQ"
+  description = "ศตายุ พ้องพาน (Satayu Pongpan) วิศวกรไฟฟ้า ระดับภาคีวิศวกร สาขาไฟฟ้ากำลัง"
 } = Astro.props;
 ---
 
@@ -44,7 +44,7 @@ const {
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="ศตายุ พ้องพาน, Satayu Pongpan, วิศวกรไฟฟ้า, วิศวกรรมไฟฟ้ากำลัง, Electrical Engineer, กว., ภาคีวิศวกร, AutoCAD, BOQ, งานติดตั้งไฟฟ้า, RMUTL"
+      content="ศตายุ พ้องพาน, Satayu Pongpan, วิศวกรไฟฟ้า, วิศวกรรมไฟฟ้ากำลัง, Electrical Engineer, กว., ภาคีวิศวกร, RMUTL"
     />
     <meta name="author" content="ศตายุ พ้องพาน (Satayu Pongpan)" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
@@ -55,7 +55,7 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content="ภาพประกอบจำลองบัสบาร์ทองแดงและอุปกรณ์ตู้ไฟ สำหรับเว็บไซต์ศตายุ พ้องพาน" />
+    <meta property="og:image:alt" content="ภาพจำลองโครงงานขดลวดเทสลา" />
     <meta property="og:locale" content="th_TH" />
 
     <!-- Twitter -->
@@ -82,10 +82,10 @@ const {
         "alternateName": "Satayu Pongpan",
         "url": "https://zentyr.online/",
         "jobTitle": "วิศวกรไฟฟ้า (Electrical Engineer)",
-        "description": "วิศวกรไฟฟ้ากำลัง มีใบอนุญาต กว. ระดับภาคีวิศวกร มีประสบการณ์อ่านแบบ งานติดตั้งไฟฟ้า และถอดแบบประมาณราคา",
+        "description": "วิศวกรไฟฟ้า ระดับภาคีวิศวกร สาขาไฟฟ้ากำลัง",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
-          "name": "มหาวิทยาลัยราชมงคลล้านนา เชียงใหม่",
+          "name": "มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา เชียงใหม่",
           "alternateName": "Rajamangala University of Technology Lanna Chiang Mai"
         },
         "hasCredential": [
@@ -99,15 +99,7 @@ const {
             }
           }
         ],
-        "knowsAbout": [
-          "วิศวกรรมไฟฟ้า",
-          "Electrical Engineering",
-          "AutoCAD",
-          "Excel",
-          "Electrical Power Engineering",
-          "Electrical Installation",
-          "Bill of Quantities"
-        ],
+        "knowsAbout": ["วิศวกรรมไฟฟ้า", "Electrical Power Engineering"],
         "sameAs": ["https://zentyr.online/"]
       }
     </script>

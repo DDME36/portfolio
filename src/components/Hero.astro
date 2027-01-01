@@ -1,46 +1,33 @@
 ---
+import About from './About.astro';
 import { Image } from 'astro:assets';
-import teslaConcept from '../assets/hfsstc-concept-v4.png';
-import fridgeConcept from '../assets/mobile-fridge-concept-v5.png';
-import zentyrCover from '../assets/zentyr-cover-v1.png';
+import teslaConcept from '../assets/tesla-cutout.webp';
+import fridgeConcept from '../assets/fridge-cutout.webp';
+import zentyrCover from '../assets/zentyr-cutout.webp';
 
 const projects = [
-  { image: teslaConcept, name: 'ขดลวดเทสลา', description: 'HFSSTC · ภาพจำลองโครงงาน', href: '#project-tesla' },
-  { image: fridgeConcept, name: 'ตู้เย็นเคลื่อนที่', description: 'ภาพจำลองโครงงาน ปวช.', href: '#project-fridge' },
-  { image: zentyrCover, name: 'Zentyr.online', description: 'เว็บไซต์ส่วนตัว · ภาพปก', href: '#project-zentyr' },
+  { image: teslaConcept, name: 'ขดลวดเทสลา', description: 'ปริญญาตรี · ภาพจำลอง', href: '#project-tesla' },
+  { image: fridgeConcept, name: 'ตู้เย็นเคลื่อนที่', description: 'ปวช. · ภาพจำลอง', href: '#project-fridge' },
+  { image: zentyrCover, name: 'Zentyr.online', description: 'เว็บไซต์ส่วนตัว', href: '#project-zentyr' },
 ];
 
-const facts = [
-  { label: 'ใบอนุญาต', value: 'กว. ภาคีวิศวกร', note: 'สาขาวิศวกรรมไฟฟ้ากำลัง' },
-  { label: 'การศึกษา', value: 'วศ.บ. ไฟฟ้ากำลัง', note: 'มทร.ล้านนา เชียงใหม่' },
-  { label: 'ภาษาอังกฤษ', value: 'TOEIC 560', note: 'Listening 310 · Reading 250' },
-];
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title mask">
-        <span class="line"><span style="--l:0">ศตายุ</span></span>
-        <span class="line"><span style="--l:1">พ้องพาน<i aria-hidden="true"></i></span></span>
-      </h1>
-      <p class="hero-role intro" style="--d:2">วิศวกรไฟฟ้ากำลัง <span>·</span> ภาคีวิศวกร (กว.)</p>
-      <p class="hero-lead intro" style="--d:4">
-        ผมเริ่มจากสายช่างไฟฟ้า ก่อนเรียนต่อวิศวกรรมไฟฟ้ากำลัง มีประสบการณ์อ่านแบบ คุมงานติดตั้ง และถอดแบบประมาณราคา (BOQ)
-      </p>
+      <About />
       <div class="hero-actions intro" style="--d:5">
         <a class="btn btn-dark" href="#work">ดูผลงาน
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
         </a>
-        <a class="hero-link" href="#contact">ติดต่อร่วมงาน <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
+        <a class="hero-link" href="#contact">ติดต่อ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
       </div>
     </div>
 
     <div class="showcase" role="group" aria-label="ผลงานเด่น" data-showcase>
-      <div class="showcase-head" aria-hidden="true">
-        <span lang="en">Selected work</span>
-        <span class="frame-index"><b data-index>01</b> / 0{projects.length}</span>
-      </div>
+      <div class="dial" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="frame-index" aria-hidden="true"><b data-index>01</b> / 0{projects.length}</span>
       <div class="slides" aria-live="polite" aria-atomic="true">
         {projects.map(({image, name, description, href}, i) => (
           <a class="slide" href={href} hidden={i !== 0} draggable="false">
@@ -65,16 +52,5 @@ const facts = [
       </div>
       <div class="slide-track" aria-hidden="true"><i></i></div>
     </div>
-  </div>
-
-  <div class="container">
-    <dl class="facts intro" style="--d:6">
-      {facts.map(({ label, value, note }) => (
-        <div>
-          <dt>{label}</dt>
-          <dd><strong>{value}</strong><span>{note}</span></dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>

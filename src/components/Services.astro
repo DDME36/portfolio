@@ -1,14 +1,12 @@
 ---
 import SectionHead from './SectionHead.astro';
 
-const services = [
-  { title: 'อ่านแบบไฟฟ้า', text: 'ทำความเข้าใจแบบไฟฟ้าให้ชัดก่อนลงมือ ตรวจรายละเอียดให้ครบ และคุยกับทีมให้เข้าใจตรงกัน', tags: ['AutoCAD', 'แบบไฟฟ้า'] },
-  { title: 'ควบคุมงานติดตั้ง', text: 'ดูงานติดตั้งระบบไฟฟ้าที่หน้างานในฐานะ Site Engineer ฝึกงานกับผู้รับเหมาไฟฟ้า', tags: ['Site Engineer', 'ระบบไฟฟ้า'] },
-  { title: 'ถอดแบบ BOQ', text: 'ถอดแบบประมาณราคาและเตรียมข้อมูลสำหรับเสนอราคาโครงการ', tags: ['BOQ', 'Excel'] },
-  { title: 'เอกสารและข้อมูล', text: 'จัดทำเอกสาร สไลด์นำเสนอ และจัดการข้อมูล ทั้งงานจัดซื้อจัดจ้าง งบประมาณ และข้อมูลงานวิจัย', tags: ['Word', 'PowerPoint', 'Excel', 'SAP', 'Python (กำลังเรียนรู้)'] },
+const skills = [
+  'งานซ่อมบำรุงไฟฟ้าเบื้องต้น',
+  'งานเอกสารจัดซื้อจัดจ้างและพัสดุ',
+  'การจัดการและตรวจสอบข้อมูล',
 ];
 const tools = [
-  ['autocad.svg', 'AutoCAD'],
   ['excel.svg', 'Excel'],
   ['word.svg', 'Word'],
   ['powerpoint.svg', 'PowerPoint'],
@@ -17,23 +15,12 @@ const tools = [
 ];
 ---
 
-<section class="section section-alt" id="services" aria-labelledby="services-title">
-  <div class="container">
-    <SectionHead id="services-title" lines={['งานที่ผมทำได้']} note="ประสบการณ์จากงานติดตั้งหน้างาน งานประมาณราคา และงานเอกสารในองค์กร" />
-
-    <ol class="svc">
-      {services.map(({ title, text, tags }, i) => (
-        <li class="svc-row" data-reveal style={`--d:${i % 2}`}>
-          <span class="svc-no">0{i + 1}</span>
-          <h3>{title}</h3>
-          <div class="svc-body">
-            <p>{text}</p>
-            <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
-          </div>
-        </li>
-      ))}
-    </ol>
-
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container skills">
+    <SectionHead id="services-title" lines={['ความสามารถ']} />
+    <ul class="skill-list">
+      {skills.map((skill, i) => <li data-reveal style={`--d:${i}`}>{skill}</li>)}
+    </ul>
     <div class="tools" data-reveal>
       <h3 class="tools-title">เครื่องมือที่ใช้</h3>
       <ul>
