@@ -83,6 +83,7 @@ if (showcase) {
   const index = showcase.querySelector('[data-index]');
   let current = 0;
   let requested = 0;
+  let dialPosition = 0;
   showcase.style.setProperty('--count', slides.length);
   controls.hidden = false;
 
@@ -101,25 +102,33 @@ if (showcase) {
     showcase.classList.add('has-changed');
     previous.hidden = true;
     next.hidden = false;
+    // Continue in the same direction when wrapping from the last item to the first.
+    const delta = target - current;
+    dialPosition += Math.sign(delta) === Math.sign(step) ? delta : delta + step * slides.length;
+    showcase.style.setProperty('--turn', (dialPosition / slides.length) + 'turn');
     current = target;
     showcase.style.setProperty('--index', current);
     index.textContent = String(current + 1).padStart(2, '0');
     if (refocus) next.focus({ preventScroll: true });
 
     if (reduced.matches || !next.animate) return;
-    const timing = { duration: 510, easing: 'cubic-bezier(.16,1,.3,1)' };
-    // Wipe away the previous artwork over the decoded image to avoid a black frame.
+    const timing = { duration: 600, easing: 'cubic-bezier(.19,1,.22,1)' };
+    const direction = Math.sign(step);
+    // Keep both cutouts on the same transparent surface while switching projects.
     showcase.querySelector('.previous-art')?.remove();
     const cover = previous.querySelector('img').cloneNode();
     cover.classList.add('previous-art');
     cover.setAttribute('aria-hidden', 'true');
     img.after(cover);
-    const wipe = cover.animate([
-      { clipPath: 'inset(0)' },
-      { clipPath: step > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' }
-    ], timing);
-    wipe.onfinish = wipe.oncancel = () => cover.remove();
-    img.animate([{ scale: 1.1 }, { scale: 1 }], timing);
+    const exit = cover.animate([
+      { opacity: 1, translate: '0', scale: 1 },
+      { opacity: 0, translate: (-direction * 16) + '% 0', scale: .89 }
+    ], { duration: 265, easing: 'ease-out', fill: 'forwards' });
+    exit.onfinish = exit.oncancel = () => cover.remove();
+    img.animate([
+      { opacity: 0, translate: (direction * 20) + '% 0', scale: .9 },
+      { opacity: 1, translate: '0', scale: 1 }
+    ], { ...timing, delay: 85, fill: 'backwards' });
     next.querySelector('.slide-label').animate([
       { opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }
     ], timing);
@@ -136,13 +145,18 @@ if (showcase) {
   bindSwipe(showcase.querySelector('.slides'), changeSlide);
 
   let frame;
+  showcase.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(frame);
+    showcase.style.removeProperty('--x');
+    showcase.style.removeProperty('--y');
+  });
   showcase.addEventListener('pointermove', ({ clientX, clientY }) => {
     if (!finePointer.matches || reduced.matches) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const r = showcase.getBoundingClientRect();
-      showcase.style.setProperty('--x', ((.5 - (clientX - r.left) / r.width) * 16) + 'px');
-      showcase.style.setProperty('--y', ((.5 - (clientY - r.top) / r.height) * 12) + 'px');
+      showcase.style.setProperty('--x', ((.5 - (clientX - r.left) / r.width) * 28) + 'px');
+      showcase.style.setProperty('--y', ((.5 - (clientY - r.top) / r.height) * 20) + 'px');
     });
   });
 }
