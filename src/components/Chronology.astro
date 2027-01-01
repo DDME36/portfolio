@@ -2,7 +2,7 @@
 import SectionHead from './SectionHead.astro';
 const work = [
   { date: '2567–2568', org: 'บริษัทรับเหมาไฟฟ้า', role: 'นักศึกษาฝึกงาน (Site Engineer)', text: 'อ่านแบบและควบคุมงานติดตั้งระบบไฟฟ้าที่หน้างาน ถอดแบบประมาณราคา (BOQ) และเตรียมข้อมูลสำหรับเสนอราคาโครงการ' },
-  { date: 'ม.ค. 2568 – ปัจจุบัน', org: 'งานวิจัย', role: 'ผู้ช่วยนักวิจัย', text: 'ดูแลการลงรหัส ตรวจสอบ และทำความสะอาดข้อมูลสำหรับงานวิจัย', current: true },
+  { date: 'ม.ค. 2568 – ปัจจุบัน', org: 'งานวิจัย', role: 'ผู้ช่วยนักวิจัย', text: 'ดูแลการลงรหัส ตรวจสอบ และทำความสะอาดข้อมูลสำหรับงานวิจัย' },
   { date: 'เม.ย.–ธ.ค. 2567', org: 'การไฟฟ้าส่วนภูมิภาค', role: 'ลูกจ้างผ่านบริษัท สยามราชธานี จำกัด (มหาชน)', text: 'ดูแลเอกสารจัดซื้อจัดจ้างและพัสดุ ติดตามงบประมาณของแผนก ทำข้อมูลนำเสนอ และประสานงานกับแผนกอื่น' },
   { date: '2562', org: 'โรงพยาบาลแพร่', role: 'นักศึกษาฝึกงาน ระดับ ปวช.', text: 'ซ่อมบำรุงระบบไฟฟ้าและเครื่องใช้ไฟฟ้า ติดตั้งไฟแสงสว่างและพัดลม และซ่อมระบบโทรศัพท์ภายใน' },
 ];
@@ -18,16 +18,16 @@ const groups = [
 
 <section class="section section-alt" id="experience" aria-labelledby="experience-title">
   <div class="container">
-    <SectionHead id="experience-title" index="04" label="ประวัติ" lines={['ประสบการณ์', 'และการศึกษา']} />
+    <SectionHead id="experience-title" lines={['ประสบการณ์', 'และการศึกษา']} />
 
     <div class="history">
       {groups.map(({ id, title, items, cls }) => (
         <div class={`group ${cls}`} role="region" aria-labelledby={id}>
           <h3 class="group-title" id={id} data-reveal>{title}</h3>
           <ol class="timeline">
-            {items.map(({ date, org, role, text, current }, i) => (
+            {items.map(({ date, org, role, text }, i) => (
               <li data-reveal style={`--d:${i}`}>
-                <p class="t-date">{date}{current && <span class="badge">ปัจจุบัน</span>}</p>
+                <p class="t-date">{date}</p>
                 <h4>{org}</h4>
                 <p class="t-role">{role}</p>
                 <p class="t-desc">{text}</p>

@@ -1,8 +1,8 @@
 ---
 const links = [
+  ['#work', 'ผลงาน'],
   ['#about', 'เกี่ยวกับ'],
   ['#services', 'ความสามารถ'],
-  ['#work', 'ผลงาน'],
   ['#experience', 'ประสบการณ์'],
   ['#credentials', 'ใบรับรอง'],
 ];
@@ -10,10 +10,15 @@ const links = [
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="ศตายุ พ้องพาน กลับด้านบน">
-      <span class="brand-mark" aria-hidden="true">S</span>
+    <a class="brand" href="#top" aria-label="Satayu Pongpan Electrical Power Engineer กลับด้านบน">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 54 40" fill="currentColor" width="54" height="40">
+          <path d="M29 3H12L2 20l3 4h10l-3 5H2l-2 8h17l10-17-3-4H14l3-5h8Z"/>
+          <path fill="var(--signal)" d="M35 3h14l5 7-9 15H34l-7 12h-9zm4 8-4 7h5l4-7z" fill-rule="evenodd"/>
+        </svg>
+      </span>
       <span class="brand-text">
-        <strong>ศตายุ พ้องพาน</strong>
+        <strong lang="en">Satayu Pongpan</strong>
         <small lang="en">Electrical Power Engineer</small>
       </span>
     </a>
@@ -24,7 +29,7 @@ const links = [
       </ul>
     </nav>
 
-    <a class="btn btn-dark btn-sm header-cta" href="#contact">ติดต่อ</a>
+    <a class="btn btn-dark btn-sm header-cta" href="#contact">ติดต่อ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู" data-menu-toggle><i aria-hidden="true"></i></button>
   </div>
