@@ -2,6 +2,13 @@
 import { Image } from 'astro:assets';
 import teslaConcept from '../assets/hfsstc-concept-v4.png';
 import fridgeConcept from '../assets/mobile-fridge-concept-v5.png';
+import zentyrCover from '../assets/zentyr-cover-v1.png';
+
+const projects = [
+  { image: teslaConcept, name: 'ขดลวดเทสลา', description: 'HFSSTC · ภาพจำลองโครงงาน', href: '#project-tesla' },
+  { image: fridgeConcept, name: 'ตู้เย็นเคลื่อนที่', description: 'ภาพจำลองโครงงาน ปวช.', href: '#project-fridge' },
+  { image: zentyrCover, name: 'Zentyr.online', description: 'เว็บไซต์ส่วนตัว · ภาพปก', href: '#project-zentyr' },
+];
 
 const facts = [
   { label: 'ใบอนุญาต', value: 'กว. ภาคีวิศวกร', note: 'สาขาวิศวกรรมไฟฟ้ากำลัง' },
@@ -13,34 +20,50 @@ const facts = [
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow intro" style="--d:0"><span class="dot" aria-hidden="true"></span>วิศวกรไฟฟ้ากำลัง · ภาคีวิศวกร (กว.)</p>
       <h1 id="hero-title" class="hero-title mask">
         <span class="line"><span style="--l:0">ศตายุ</span></span>
-        <span class="line"><span style="--l:1">พ้องพาน</span></span>
+        <span class="line"><span style="--l:1">พ้องพาน<i aria-hidden="true"></i></span></span>
       </h1>
-      <p class="hero-latin intro" style="--d:3" lang="en">Satayu Pongpan — Electrical Power Engineer</p>
+      <p class="hero-role intro" style="--d:2">วิศวกรไฟฟ้ากำลัง <span>·</span> ภาคีวิศวกร (กว.)</p>
       <p class="hero-lead intro" style="--d:4">
-        เริ่มจากสายช่างไฟฟ้า แล้วต่อยอดเป็นวิศวกรไฟฟ้ากำลัง อ่านแบบ ควบคุมงานติดตั้งระบบไฟฟ้า
-        และถอดแบบประมาณราคา (BOQ) ได้ครบ ตั้งแต่แบบบนกระดาษจนถึงงานจริงที่หน้างาน
+        ผมเริ่มจากสายช่างไฟฟ้า ก่อนเรียนต่อวิศวกรรมไฟฟ้ากำลัง มีประสบการณ์อ่านแบบ คุมงานติดตั้ง และถอดแบบประมาณราคา (BOQ)
       </p>
       <div class="hero-actions intro" style="--d:5">
         <a class="btn btn-dark" href="#work">ดูผลงาน
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
         </a>
-        <a class="btn btn-line" href="#contact">ติดต่อร่วมงาน</a>
+        <a class="hero-link" href="#contact">ติดต่อร่วมงาน <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
       </div>
     </div>
 
-    <div class="showcase" role="group" aria-label="ผลงานเด่น" data-tilt>
-      <a class="shot shot-main" href="#project-tesla">
-        <span class="shot-frame"><Image src={teslaConcept} alt="" widths={[600, 900, 1200]} sizes="(max-width: 960px) 92vw, 44vw" format="webp" quality={80} loading="eager" fetchpriority="high" /></span>
-        <span class="shot-tag"><b>01</b>ขดลวดเทสลา · โครงงานปริญญาตรี</span>
-      </a>
-      <a class="shot shot-sub" href="#project-fridge">
-        <span class="shot-frame"><Image src={fridgeConcept} alt="" widths={[400, 700]} sizes="(max-width: 960px) 56vw, 24vw" format="webp" quality={78} loading="eager" /></span>
-        <span class="shot-tag"><b>02</b>ตู้เย็นเคลื่อนที่</span>
-      </a>
-      <p class="shot-note">ภาพประกอบจำลองจากโครงงานจริง</p>
+    <div class="showcase" role="group" aria-label="ผลงานเด่น" data-showcase>
+      <div class="showcase-head" aria-hidden="true">
+        <span lang="en">Selected work</span>
+        <span class="frame-index"><b data-index>01</b> / 0{projects.length}</span>
+      </div>
+      <div class="slides" aria-live="polite" aria-atomic="true">
+        {projects.map(({image, name, description, href}, i) => (
+          <a class="slide" href={href} hidden={i !== 0} draggable="false">
+            <span class="slide-art">
+              <Image src={image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 800px) 94vw, (min-width: 1500px) 730px, 52vw" format="webp" quality={82} loading={i ? "lazy" : "eager"} fetchpriority={i ? "low" : "high"} draggable="false" />
+            </span>
+            <span class="slide-label">
+              <strong>{name} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></strong>
+              <span>{description}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="slide-controls" hidden>
+        {['ผลงานก่อนหน้า', 'ผลงานถัดไป'].map((label, i) => (
+          <button type="button" aria-label={label} data-step={i ? 1 : -1}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 12h18m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        ))}
+      </div>
+      <div class="slide-track" aria-hidden="true"><i></i></div>
     </div>
   </div>
 
@@ -55,13 +78,3 @@ const facts = [
     </dl>
   </div>
 </section>
-
-<div class="ticker" aria-hidden="true" data-ticker>
-  <div class="ticker-track">
-    {[0, 1].map(() => (
-      <span class="ticker-set">
-        <span>อ่านแบบไฟฟ้า</span><i></i><span>ควบคุมงานติดตั้ง</span><i></i><span>ถอดแบบ BOQ</span><i></i><span>AutoCAD</span><i></i><span>Excel</span><i></i><span>ภาคีวิศวกร ไฟฟ้ากำลัง</span><i></i>
-      </span>
-    ))}
-  </div>
-</div>

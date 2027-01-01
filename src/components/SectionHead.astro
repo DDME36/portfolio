@@ -1,16 +1,13 @@
 ---
 interface Props {
   id: string;
-  index: string;
-  label: string;
   lines: string[];
   note?: string;
 }
-const { id, index, label, lines, note } = Astro.props;
+const { id, lines, note } = Astro.props;
 ---
 
 <div class="sec-head">
-  <p class="sec-index" data-reveal><span>({index})</span><span>{label}</span></p>
   <h2 id={id} class="mask" data-reveal>
     {lines.map((line, i) => <span class="line"><span style={`--l:${i}`}>{line}</span></span>)}
   </h2>
